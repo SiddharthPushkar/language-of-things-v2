@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Language of Things | Header and hero prototype</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4f0;
+      --ink: #1a211d;
+      --muted: #5c635d;
+      --line: rgb(26 33 29 / 10%);
+      --green: #1a211d;
+      --orange: #c25934;
+      --serif: Fraunces, Georgia, serif;
+      --sans: Inter, "Segoe UI", sans-serif;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse 80% 60% at 50% 42%, #fcfbf8 0%, #f3f1ec 68%, #ebe8e0 100%);
+      color: var(--ink);
+      font: 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 5px;
+    }
+
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+
+    .skip:not(:focus) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip {
+      position: absolute;
+      z-index: 1;
+      top: 8px;
+      left: 8px;
+      background: white;
+      padding: 10px;
+    }
+
+    .prototype-header {
+      border-bottom: 1px solid var(--line);
+      background: rgb(250 249 246 / 72%);
+      backdrop-filter: blur(10px);
+    }
+
+    .prototype-nav {
+      width: min(1200px, calc(100% - 48px));
+      min-height: 82px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 21px/1 var(--serif);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fbfaf7;
+      font-size: 17px;
+    }
+
+    .prototype-nav nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .prototype-nav [aria-current] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .contact-preview {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding-inline: 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fbfaf7;
+      font-size: 14.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgb(26 33 29 / 12%);
+    }
+
+    .prototype-hero {
+      padding: 44px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-role {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 55%);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .hero-role::before {
+      content: "";
+      flex: 0 0 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .prototype-hero h1 {
+      margin-top: 20px;
+      font: 400 clamp(42px, 6.3vw, 74px)/.98 var(--serif);
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    .prototype-hero h1 em {
+      color: var(--orange);
+      font-weight: 400;
+    }
+
+    .hero-summary {
+      max-width: 580px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 27px;
+      text-wrap: pretty;
+    }
+
+    /* 3D Modern Bookshelf Stage */
+    .prototype-shelf {
+      container-type: inline-size;
+      width: min(604px, 100%);
+      margin: 34px auto 0;
+    }
+
+    .shelf-viewport {
+      perspective: 1180px;
+      perspective-origin: 50% -34%;
+      padding-top: 4.2cqw;
+      padding-bottom: 6.5cqw;
+    }
+
+    .shelf-stage {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-11.5deg);
+    }
+
+    .prototype-shelf .books {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: .82cqw;
+      height: 33.4cqw;
+      transform-style: preserve-3d;
+    }
+
+    /* Modern Matte Architectural Monograph Palettes */
+    .clay   { --cover: #d99c82; --cover-edge: #e7bba8; --cover-deep: #b37357; --cover-text: #2e1b14; --depth: calc(var(--book-height) / 7.7 * 1cqw); --seat-z: -.35cqw; }
+    .forest { --cover: #2f493b; --cover-edge: #466554; --cover-deep: #1e3127; --cover-text: #f7f4eb; --depth: calc(var(--book-height) / 7.5 * 1cqw); --seat-z: -.85cqw; }
+    .butter { --cover: #e3be69; --cover-edge: #eed28f; --cover-deep: #bf983e; --cover-text: #2e2412; --depth: calc(var(--book-height) / 7.9 * 1cqw); --seat-z: -.15cqw; }
+    .blue   { --cover: #3e5266; --cover-edge: #5a7087; --cover-deep: #2a3949; --cover-text: #f6f4ef; --depth: calc(var(--book-height) / 7.4 * 1cqw); --seat-z: -.65cqw; }
+    .rose   { --cover: #c89197; --cover-edge: #dbb0b5; --cover-deep: #a36d73; --cover-text: #321d21; --depth: calc(var(--book-height) / 8.0 * 1cqw); --seat-z: -.25cqw; }
+    .ochre  { --cover: #ba6f4d; --cover-edge: #cf8e70; --cover-deep: #945132; --cover-text: #fbf6ee; --depth: calc(var(--book-height) / 7.6 * 1cqw); --seat-z: -.95cqw; }
+    .lilac  { --cover: #8c7fa0; --cover-edge: #aba0bc; --cover-deep: #6b5e7f; --cover-text: #f7f4fa; --depth: calc(var(--book-height) / 7.5 * 1cqw); --seat-z: -.45cqw; }
+    .olive  { --cover: #9fa47e; --cover-edge: #b9be9b; --cover-deep: #7b805b; --cover-text: #212518; --depth: calc(var(--book-height) / 7.8 * 1cqw); --seat-z: -.1cqw; }
+
+    .prototype-shelf .book {
+      --spine-width: calc(var(--book-width) / 5.92 * 1cqw);
+      --board: .88cqw;
+      --overhang-y: .72cqw;
+      --overhang-z: .85cqw;
+      --bow: calc(var(--spine-width) * .038);
+      position: relative;
+      flex: 0 0 auto;
+      width: var(--spine-width);
+      height: calc(var(--book-height) / 5.92 * 1cqw);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: width 185ms cubic-bezier(.32, 0, .24, 1) 250ms;
+    }
+
+    .prototype-shelf .book:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 6px;
+      border-radius: 3px;
+    }
+
+    .prototype-shelf .book:not(.is-open):focus-visible {
+      --lift: -.75cqw;
+      --tilt: -11deg;
+      --pull: 3.4cqw;
+    }
+
+    @media (hover: hover) {
+      .prototype-shelf .book:not(.is-open):hover {
+        --lift: -.75cqw;
+        --tilt: -11deg;
+        --pull: 3.4cqw;
+      }
+
+      .prototype-shelf .book:not(.is-open):hover .book-floor-shadow {
+        transform: translateY(-.06cqw) translateZ(calc(var(--seat-z) + 3.6cqw)) rotateX(90deg) scale(1.06, 1.04);
+        opacity: .72;
+      }
+    }
+
+    .prototype-shelf .book:not(.is-open):focus-visible .book-floor-shadow {
+      transform: translateY(-.06cqw) translateZ(calc(var(--seat-z) + 3.6cqw)) rotateX(90deg) scale(1.06, 1.04);
+      opacity: .72;
+    }
+
+    .prototype-shelf .book.is-closing {
+      transition-delay: 250ms;
+    }
+
+    .prototype-shelf .book.is-open {
+      width: calc(var(--depth) * 1.12 + var(--spine-width) * .48 + 1.8cqw);
+      transition-delay: 0ms;
+      --lift: -1.55cqw;
+      --tilt: -10deg;
+      --pull: calc(var(--depth) * .88 + 2.8cqw);
+      --flip: -66deg;
+      --turn-ease: cubic-bezier(.22, .84, .34, 1.14);
+    }
+
+    .book-floor-shadow {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 0;
+      height: calc(var(--depth) + 1.8cqw);
+      transform-origin: center bottom;
+      transform: translateY(-.06cqw) translateZ(calc(var(--seat-z) + .7cqw)) rotateX(90deg);
+      background: radial-gradient(ellipse at 50% 48%, rgb(46 28 12 / 46%) 0%, rgb(46 28 12 / 22%) 54%, transparent 78%);
+      pointer-events: none;
+      transition: transform 240ms cubic-bezier(.22, .8, .28, 1), opacity 220ms ease;
+    }
+
+    .book.is-open .book-floor-shadow {
+      transform: translateY(-.06cqw) translateZ(calc(var(--seat-z) + var(--depth) * .88 + 3.2cqw)) rotateX(90deg) scale(1.22, .94);
+      opacity: .56;
+    }
+
+    .book-turn {
+      position: relative;
+      display: block;
+      width: var(--spine-width);
+      height: 100%;
+      margin-inline: auto;
+      transform-origin: center bottom;
+      transform-style: preserve-3d;
+      translate: 0 var(--lift, 0px) calc(var(--seat-z, 0px) + var(--pull, 0px));
+      rotate: x var(--tilt, 0deg);
+      transform: translateZ(calc(var(--depth) / -2)) rotateY(var(--flip, 0deg)) translateZ(calc(var(--depth) / 2));
+      transition:
+        transform 260ms var(--turn-ease, cubic-bezier(.4, 0, .2, 1)),
+        translate 170ms cubic-bezier(.22, .68, .28, 1),
+        rotate 150ms ease-out;
+      transition-delay: 0ms, 0ms, 0ms;
+      pointer-events: none;
+    }
+
+    .prototype-shelf .book.is-open .book-turn {
+      transition-delay: 150ms, 50ms, 50ms;
+    }
+
+    .prototype-shelf .book.is-closing .book-turn {
+      transition-delay: 0ms, 210ms, 180ms;
+    }
+
+    .spine-left,
+    .spine-right,
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    .spine-left {
+      left: 0;
+      width: 11%;
+      border-radius: 2px 0 0 2px;
+      background:
+        linear-gradient(90deg, rgb(255 255 255 / 26%) 0%, rgb(255 255 255 / 12%) 65%, rgb(0 0 0 / 8%) 100%),
+        var(--cover);
+      transform-origin: left center;
+      transform: rotateY(-20deg);
+    }
+
+    .spine-right {
+      right: 0;
+      width: 11%;
+      border-radius: 0 2px 2px 0;
+      background:
+        linear-gradient(90deg, rgb(0 0 0 / 6%) 0%, rgb(0 0 0 / 16%) 65%, rgb(0 0 0 / 26%) 100%),
+        var(--cover);
+      transform-origin: right center;
+      transform: rotateY(20deg);
+    }
+
+    .book-spine {
+      left: 9.5%;
+      right: 9.5%;
+      display: grid;
+      place-items: center;
+      padding: 2.2cqw 0;
+      background:
+        linear-gradient(90deg,
+          rgb(255 255 255 / 22%) 0%,
+          rgb(255 255 255 / 12%) 22%,
+          rgb(255 255 255 / 2%) 50%,
+          rgb(0 0 0 / 10%) 84%,
+          rgb(0 0 0 / 18%) 100%),
+        var(--cover);
+      color: var(--cover-text);
+      writing-mode: vertical-rl;
+      font: 400 clamp(10px, 2.48cqw, 14.8px)/1 var(--serif);
+      letter-spacing: -.015em;
+      transform: translateZ(var(--bow));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%), inset 0 -1px 0 rgb(0 0 0 / 14%);
+    }
+
+    .book-number {
+      position: absolute;
+      inset: 2.1cqw 0 auto;
+      writing-mode: horizontal-tb;
+      text-align: center;
+      font: 600 max(5px, 1.18cqw)/1 var(--sans);
+      letter-spacing: .06em;
+      opacity: .72;
+    }
+
+    .book-front,
+    .book-back,
+    .book-front-inner,
+    .book-back-inner,
+    .front-edge-top,
+    .front-edge-fore,
+    .front-edge-bottom,
+    .back-edge-top,
+    .back-edge-fore,
+    .back-edge-bottom,
+    .book-fore,
+    .book-top,
+    .book-bottom {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .book-front {
+      inset: 0 auto 0 100%;
+      width: var(--depth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 2.35cqw 2.1cqw 2.2cqw 2.75cqw;
+      border-radius: 1px;
+      background:
+        linear-gradient(90deg,
+          rgb(255 255 255 / 14%) 0%,
+          rgb(0 0 0 / 26%) 4.6%,
+          rgb(0 0 0 / 12%) 6.8%,
+          rgb(255 255 255 / 34%) 8.6%,
+          rgb(255 255 255 / 6%) 11.5%,
+          transparent 18%),
+        linear-gradient(148deg,
+          rgb(255 255 255 / 24%) 0%,
+          rgb(255 255 255 / 4%) 46%,
+          rgb(0 0 0 / 14%) 100%),
+        var(--cover);
+      color: var(--cover-text);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 34%),
+        inset -1px 0 0 rgb(0 0 0 / 12%);
+      backface-visibility: hidden;
+      transform-origin: left center;
+      transform: rotateY(90deg);
+    }
+
+    .cover-number {
+      font: 600 max(7px, 1.38cqw)/1 var(--sans);
+      letter-spacing: .12em;
+      opacity: .72;
+    }
+
+    .cover-title {
+      font: 600 clamp(10px, 3.05cqw, 18.5px)/1.04 var(--serif);
+      letter-spacing: -.035em;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .cover-category {
+      width: 100%;
+      padding-top: .75cqw;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      font: 500 max(7px, 1.38cqw)/1.28 var(--sans);
+      text-align: left;
+      opacity: .82;
+    }
+
+    .book-front-inner {
+      top: 0;
+      bottom: 0;
+      left: calc(100% - var(--board));
+      width: var(--depth);
+      border-radius: 1px;
+      background: linear-gradient(90deg, #dad5ca, #ebe8df 18%, #e2ded3);
+      backface-visibility: hidden;
+      transform-origin: left center;
+      transform: translateZ(calc(-1 * var(--depth))) rotateY(-90deg);
+    }
+
+    .book-back {
+      top: 0;
+      bottom: 0;
+      right: 100%;
+      width: var(--depth);
+      border-radius: 1px;
+      background:
+        linear-gradient(90deg,
+          transparent 82%,
+          rgb(255 255 255 / 6%) 88.5%,
+          rgb(255 255 255 / 30%) 91.4%,
+          rgb(0 0 0 / 12%) 93.2%,
+          rgb(0 0 0 / 26%) 95.4%,
+          rgb(255 255 255 / 12%) 100%),
+        linear-gradient(212deg,
+          rgb(255 255 255 / 16%) 0%,
+          transparent 50%,
+          rgb(0 0 0 / 16%) 100%),
+        var(--cover);
+      backface-visibility: hidden;
+      transform-origin: right center;
+      transform: rotateY(-90deg);
+    }
+
+    .book-back-inner {
+      top: 0;
+      bottom: 0;
+      right: calc(100% - var(--board));
+      width: var(--depth);
+      border-radius: 1px;
+      background: linear-gradient(90deg, #e2ded3, #ebe8df 82%, #dad5ca);
+      backface-visibility: hidden;
+      transform-origin: right center;
+      transform: translateZ(calc(-1 * var(--depth))) rotateY(90deg);
+    }
+
+    .front-edge-top,
+    .back-edge-top {
+      top: 0;
+      width: var(--board);
+      height: var(--depth);
+      background: linear-gradient(180deg, var(--cover) 25%, var(--cover-edge));
+      box-shadow: inset 0 -1px 0 rgb(255 255 255 / 35%);
+      backface-visibility: hidden;
+      transform-origin: center top;
+      transform: translateZ(calc(-1 * var(--depth))) rotateX(90deg);
+    }
+
+    .front-edge-bottom,
+    .back-edge-bottom {
+      top: 100%;
+      width: var(--board);
+      height: var(--depth);
+      background: var(--cover-deep);
+      backface-visibility: hidden;
+      transform-origin: center top;
+      transform: rotateX(-90deg);
+    }
+
+    .front-edge-fore,
+    .back-edge-fore {
+      top: 0;
+      bottom: 0;
+      width: var(--board);
+      background: linear-gradient(180deg, var(--cover-edge) 0%, var(--cover) 24%, var(--cover-deep) 100%);
+      backface-visibility: hidden;
+      transform: translateZ(calc(-1 * var(--depth))) rotateY(180deg);
+    }
+
+    .front-edge-top,
+    .front-edge-bottom,
+    .front-edge-fore {
+      right: 0;
+    }
+
+    .back-edge-top,
+    .back-edge-bottom,
+    .back-edge-fore {
+      left: 0;
+    }
+
+    .book-fore {
+      top: var(--overhang-y);
+      bottom: var(--overhang-y);
+      left: var(--board);
+      right: var(--board);
+      background:
+        linear-gradient(90deg, rgb(42 28 14 / 26%) 0%, transparent 18%, transparent 82%, rgb(42 28 14 / 28%) 100%),
+        repeating-linear-gradient(90deg, #cbbca2 0 1px, #f4eddf 1px 2.4px);
+      box-shadow: inset 0 2px 5px rgb(42 28 14 / 28%), inset 0 -2px 5px rgb(42 28 14 / 24%);
+      backface-visibility: hidden;
+      transform: translateZ(calc(var(--overhang-z) - var(--depth))) rotateY(180deg);
+    }
+
+    .book-top,
+    .book-bottom {
+      left: var(--board);
+      right: var(--board);
+      height: calc(var(--depth) - var(--overhang-z));
+      background:
+        linear-gradient(180deg, rgb(42 28 14 / 22%) 0%, transparent 18%, transparent 84%, rgb(42 28 14 / 28%) 100%),
+        repeating-linear-gradient(90deg, #cbbca2 0 1px, #f4eddf 1px 2.4px);
+      box-shadow: inset 2px 0 4px rgb(42 28 14 / 26%), inset -2px 0 4px rgb(42 28 14 / 26%);
+      backface-visibility: hidden;
+    }
+
+    .book-top {
+      top: var(--overhang-y);
+      transform-origin: center top;
+      transform: translateZ(calc(var(--overhang-z) - var(--depth))) rotateX(90deg);
+    }
+
+    .book-bottom {
+      top: calc(100% - var(--overhang-y));
+      transform-origin: center top;
+      transform: rotateX(-90deg);
+    }
+
+    .shelf-3d {
+      --shelf-d: 31.2cqw;
+      --shelf-front-z: 4.4cqw;
+      --shelf-back-z: -26.8cqw;
+      --shelf-h: 2.35cqw;
+      position: relative;
+      margin-inline: -5.4cqw;
+      height: var(--shelf-h);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .shelf-wall-shadow {
+      position: absolute;
+      left: 1%;
+      right: 1%;
+      top: 1.8cqw;
+      height: 6.4cqw;
+      transform: translateZ(calc(var(--shelf-back-z) - .2cqw));
+      background: radial-gradient(ellipse at 50% 0%, rgb(46 30 14 / 28%) 0%, rgb(46 30 14 / 10%) 56%, transparent 82%);
+      filter: blur(6px);
+    }
+
+    .shelf-plank-3d {
+      position: relative;
+      width: 100%;
+      height: var(--shelf-h);
+      transform-style: preserve-3d;
+    }
+
+    .shelf-top,
+    .shelf-front,
+    .shelf-bottom,
+    .shelf-left,
+    .shelf-right,
+    .shelf-back {
+      position: absolute;
+      backface-visibility: hidden;
+    }
+
+    .shelf-top {
+      left: 0;
+      right: 0;
+      top: 0;
+      height: var(--shelf-d);
+      transform-origin: center top;
+      transform: translateZ(var(--shelf-back-z)) rotateX(90deg);
+      background:
+        linear-gradient(180deg,
+          rgb(36 22 10 / 34%) 0%,
+          rgb(48 30 14 / 22%) 42%,
+          rgb(58 38 18 / 12%) 82%,
+          transparent 95%,
+          rgb(255 244 226 / 34%) 100%),
+        repeating-linear-gradient(90.6deg,
+          transparent 0 16px,
+          rgb(112 76 42 / 7%) 16px 18px,
+          transparent 18px 39px,
+          rgb(255 239 216 / 10%) 39px 41px),
+        linear-gradient(90deg, #caa67c, #d5b48c 32%, #cca87f 66%, #c19b70);
+      box-shadow: inset 0 -1px 0 rgb(255 245 228 / 48%);
+    }
+
+    .shelf-front {
+      inset: 0;
+      transform: translateZ(var(--shelf-front-z));
+      border-radius: 1px;
+      background:
+        linear-gradient(180deg, #e2c5a1 0%, #c49b6d 12%, #ae8356 82%, #8c633b 100%),
+        repeating-linear-gradient(179.5deg, transparent 0 3px, rgb(92 58 28 / 10%) 3px 4px, transparent 4px 8px);
+      box-shadow:
+        inset 0 1px 0 rgb(255 246 230 / 45%),
+        inset 0 -1px 0 rgb(72 46 22 / 28%),
+        0 8px 18px -4px rgb(46 30 14 / 22%);
+    }
+
+    .shelf-bottom {
+      left: 0;
+      right: 0;
+      top: var(--shelf-h);
+      height: var(--shelf-d);
+      transform-origin: center top;
+      transform: translateZ(var(--shelf-front-z)) rotateX(-90deg);
+      background: linear-gradient(180deg, #9a724b, #8a643f 35%, #6e4c2d);
+    }
+
+    .shelf-left,
+    .shelf-right {
+      top: 0;
+      bottom: 0;
+      width: var(--shelf-d);
+      background:
+        linear-gradient(180deg, rgb(255 242 222 / 22%), transparent 25%, rgb(58 38 18 / 24%)),
+        repeating-linear-gradient(90deg, #9d754c 0 3px, #ae8459 3px 6px, #916a43 6px 8px);
+    }
+
+    .shelf-left {
+      left: 0;
+      transform-origin: left center;
+      transform: translateZ(var(--shelf-back-z)) rotateY(-90deg);
+    }
+
+    .shelf-right {
+      right: 0;
+      transform-origin: right center;
+      transform: translateZ(var(--shelf-back-z)) rotateY(90deg);
+    }
+
+    .shelf-back {
+      inset: 0;
+      transform: translateZ(var(--shelf-back-z)) rotateY(180deg);
+      background: #6a492b;
+    }
+
+    .shelf-bracket {
+      --br-d: 16cqw;
+      --br-front-z: calc(var(--shelf-back-z) + var(--br-d));
+      --br-w: .9cqw;
+      --br-h: 3.1cqw;
+      position: absolute;
+      top: var(--shelf-h);
+      width: var(--br-w);
+      height: var(--br-h);
+      transform-style: preserve-3d;
+    }
+
+    .shelf-bracket.is-left {
+      left: 14%;
+    }
+
+    .shelf-bracket.is-right {
+      right: 14%;
+    }
+
+    .bracket-front,
+    .bracket-left,
+    .bracket-right,
+    .bracket-bottom {
+      position: absolute;
+      backface-visibility: hidden;
+    }
+
+    .bracket-front {
+      inset: 0;
+      transform: translateZ(var(--br-front-z));
+      background: linear-gradient(180deg, #745132, #8e6742 55%, #6d4c2f);
+      box-shadow: inset 0 1px 0 rgb(255 242 220 / 22%);
+    }
+
+    .bracket-left,
+    .bracket-right {
+      top: 0;
+      bottom: 0;
+      width: var(--br-d);
+      background: linear-gradient(180deg, #68472b, #825e3b);
+    }
+
+    .bracket-left {
+      left: 0;
+      transform-origin: left center;
+      transform: translateZ(var(--shelf-back-z)) rotateY(-90deg);
+    }
+
+    .bracket-right {
+      right: 0;
+      transform-origin: right center;
+      transform: translateZ(var(--shelf-back-z)) rotateY(90deg);
+    }
+
+    .bracket-bottom {
+      left: 0;
+      right: 0;
+      top: var(--br-h);
+      height: var(--br-d);
+      transform-origin: center top;
+      transform: translateZ(var(--br-front-z)) rotateX(-90deg);
+      background: #583b22;
+    }
+
+    .bracket-shadow {
+      position: absolute;
+      left: -120%;
+      right: -120%;
+      top: 0;
+      height: calc(var(--br-h) + 2cqw);
+      transform: translateZ(calc(var(--shelf-back-z) - .1cqw));
+      background: radial-gradient(ellipse at 50% 25%, rgb(46 30 14 / 24%), transparent 74%);
+      filter: blur(3px);
+    }
+
+    .prototype-shelf figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font: italic 14.5px/18px var(--serif);
+    }
+
+    @media (max-width: 700px) {
+      .prototype-nav {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding-block: 14px;
+      }
+
+      .prototype-nav nav {
+        order: 1;
+        justify-content: center;
+        gap: clamp(14px, 6vw, 36px);
+        width: 100%;
+      }
+
+      .contact-preview {
+        min-height: 40px;
+        padding-inline: 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .prototype-nav {
+        width: calc(100% - 32px);
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .prototype-nav nav {
+        font-size: 13px;
+      }
+
+      .hero-role {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .prototype-shelf .book-turn,
+      .prototype-shelf .book,
+      .book-floor-shadow {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="prototype-header" id="top">
+    <div class="prototype-nav">
+      <a class="brand" href="#top"><span class="monogram" aria-hidden="true">S</span>Subi Kumari</a>
+      <nav aria-label="Main navigation">
+        <a href="#main" aria-current="page">Work</a>
+        <a aria-disabled="true">About</a>
+        <a aria-disabled="true">Resume</a>
+        <a aria-disabled="true">Publications</a>
+      </nav>
+      <a class="contact-preview" aria-disabled="true">Let's talk <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main id="main" class="prototype-hero">
+    <p class="hero-role">UX writer · Content designer · Storyteller</p>
+    <h1>The Language <em>of Things</em></h1>
+    <p class="hero-summary">Everything has a language. Brands, people, the internet, even the things we scroll past.
+      Here’s how I listen, make sense of it, and tell the story.</p>
+    <figure class="prototype-shelf">
+      <div class="shelf-viewport">
+        <div class="shelf-stage">
+          <div class="books" aria-label="Portfolio shelves">
+            <button type="button" class="book clay" style="--book-width:43.2; --book-height:156.8"
+              aria-label="Self, About" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">01</span>Self</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">01</span>
+                  <span class="cover-title">Self</span>
+                  <span class="cover-category">About</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book forest" style="--book-width:51.2; --book-height:188.8"
+              aria-label="People, Social media" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">02</span>People</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">02</span>
+                  <span class="cover-title">People</span>
+                  <span class="cover-category">Social media</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book butter" style="--book-width:44.8; --book-height:168"
+              aria-label="Brands, Marketing" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">03</span>Brands</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">03</span>
+                  <span class="cover-title">Brands</span>
+                  <span class="cover-category">Marketing</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book blue" style="--book-width:54.4; --book-height:195.2"
+              aria-label="Products, UX writing" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">04</span>Products</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">04</span>
+                  <span class="cover-title">Products</span>
+                  <span class="cover-category">UX writing</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book rose" style="--book-width:41.6; --book-height:152"
+              aria-label="Emotions, Poetry" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">05</span>Emotions</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">05</span>
+                  <span class="cover-title">Emotions</span>
+                  <span class="cover-category">Poetry</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book ochre" style="--book-width:49.6; --book-height:180.8"
+              aria-label="Expression, On camera and voiceover" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">06</span>Expression</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">06</span>
+                  <span class="cover-title">Expression</span>
+                  <span class="cover-category">On camera and voiceover</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book lilac" style="--book-width:44.8; --book-height:185.6"
+              aria-label="Merit, Awards and recognition" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">07</span>Merit</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">07</span>
+                  <span class="cover-title">Merit</span>
+                  <span class="cover-category">Awards and recognition</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="book olive" style="--book-width:46.4; --book-height:163.2"
+              aria-label="Trust, Reviews" aria-pressed="false">
+              <span class="book-floor-shadow" aria-hidden="true"></span>
+              <span class="book-turn" aria-hidden="true">
+                <span class="spine-left"></span>
+                <span class="spine-right"></span>
+                <span class="book-spine"><span class="book-number">08</span>Trust</span>
+                <span class="book-back"></span>
+                <span class="book-back-inner"></span>
+                <span class="back-edge-top"></span>
+                <span class="back-edge-fore"></span>
+                <span class="back-edge-bottom"></span>
+                <span class="book-fore"></span>
+                <span class="book-top"></span>
+                <span class="book-bottom"></span>
+                <span class="book-front-inner"></span>
+                <span class="front-edge-top"></span>
+                <span class="front-edge-fore"></span>
+                <span class="front-edge-bottom"></span>
+                <span class="book-front">
+                  <span class="cover-number">08</span>
+                  <span class="cover-title">Trust</span>
+                  <span class="cover-category">Reviews</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="shelf-3d" aria-hidden="true">
+            <div class="shelf-wall-shadow"></div>
+            <div class="shelf-plank-3d">
+              <div class="shelf-top"></div>
+              <div class="shelf-front"></div>
+              <div class="shelf-bottom"></div>
+              <div class="shelf-left"></div>
+              <div class="shelf-right"></div>
+              <div class="shelf-back"></div>
+            </div>
+            <div class="shelf-bracket is-left">
+              <div class="bracket-shadow"></div>
+              <div class="bracket-front"></div>
+              <div class="bracket-left"></div>
+              <div class="bracket-right"></div>
+              <div class="bracket-bottom"></div>
+            </div>
+            <div class="shelf-bracket is-right">
+              <div class="bracket-shadow"></div>
+              <div class="bracket-front"></div>
+              <div class="bracket-left"></div>
+              <div class="bracket-right"></div>
+              <div class="bracket-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Pick a shelf: each book is a body of work.</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    const shelf = document.querySelector(".books");
+    let selectedBook = null;
+
+    function clearSelection() {
+      selectedBook?.setAttribute("aria-pressed", "false");
+      selectedBook = null;
+    }
+
+    shelf.addEventListener("click", (event) => {
+      const book = event.target.closest(".book");
+      if (!book) return;
+
+      const wasSelected = selectedBook === book;
+      clearSelection();
+      if (wasSelected) return;
+
+      book.setAttribute("aria-pressed", "true");
+      selectedBook = book;
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!shelf.contains(event.target)) clearSelection();
+    });
+
+    shelf.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") clearSelection();
+    });
+
+    if (shelf.closest(".prototype-shelf")) {
+      let opened = null;
+      let closing = false;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      function updateShelf() {
+        if (closing) return;
+        const next = selectedBook;
+        if (next === opened) return;
+        if (opened) {
+          const prev = opened;
+          prev.classList.remove("is-open");
+          opened = null;
+          if (!reducedMotion.matches) {
+            prev.classList.add("is-closing");
+            closing = true;
+            setTimeout(() => {
+              prev.classList.remove("is-closing");
+              closing = false;
+              updateShelf();
+            }, 460);
+            return;
+          }
+        }
+        opened = next;
+        opened?.classList.add("is-open");
+      }
+
+      document.addEventListener("click", updateShelf);
+      shelf.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") updateShelf();
+      });
+    }
+  </script>
+</body>
+
+</html>
